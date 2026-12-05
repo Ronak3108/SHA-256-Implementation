@@ -76,6 +76,7 @@ module sha256_compression(
             f <= 32'h0;
             g <= 32'h0;
             h <= 32'h0;
+            done <= 1'b0;
             
             H0 <= `H0_INIT;
             H1 <= `H1_INIT;
@@ -106,6 +107,7 @@ module sha256_compression(
             f <= `H5_INIT;
             g <= `H6_INIT;
             h <= `H7_INIT;
+            done <= 1'b0;
         end
         else if(enable) begin
             if(round == 6'd63) begin
